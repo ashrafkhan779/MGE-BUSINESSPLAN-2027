@@ -1,0 +1,1077 @@
+{
+  "meta": {
+    "schema": 1,
+    "company": "Meraki Global Energy",
+    "short": "MGE",
+    "title": "Business Plan 2027",
+    "planYear": 2027,
+    "currency": "AED",
+    "source": "MGE_Business_Plan2027.xlsx",
+    "convertedAt": "2026-12-16T11:35:47"
+  },
+  "settings": {
+    "opexAnnual": 14000000.0,
+    "serviceGpEstimate": 2600000.0,
+    "alerts": {
+      "coverageWarnPct": 60,
+      "minGpPct": 20,
+      "concentrationPct": 25,
+      "monthShortfallPct": 50,
+      "conversionWarnPct": 60
+    }
+  },
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "oitMonthly": [
+    {
+      "month": "Jan",
+      "targetSupply": 1733333.3333,
+      "actualSupply": null,
+      "targetService": 2308333.3333,
+      "actualService": null
+    },
+    {
+      "month": "Feb",
+      "targetSupply": 1733333.3333,
+      "actualSupply": null,
+      "targetService": 2308333.3333,
+      "actualService": null
+    },
+    {
+      "month": "Mar",
+      "targetSupply": 1733333.3333,
+      "actualSupply": null,
+      "targetService": 2308333.3333,
+      "actualService": null
+    },
+    {
+      "month": "Apr",
+      "targetSupply": 1733333.3333,
+      "actualSupply": null,
+      "targetService": 2308333.3333,
+      "actualService": null
+    },
+    {
+      "month": "May",
+      "targetSupply": 1733333.3333,
+      "actualSupply": null,
+      "targetService": 2308333.3333,
+      "actualService": null
+    },
+    {
+      "month": "Jun",
+      "targetSupply": 1733333.3333,
+      "actualSupply": null,
+      "targetService": 2308333.3333,
+      "actualService": null
+    },
+    {
+      "month": "Jul",
+      "targetSupply": 1733333.3333,
+      "actualSupply": null,
+      "targetService": 2308333.3333,
+      "actualService": null
+    },
+    {
+      "month": "Aug",
+      "targetSupply": 1733333.3333,
+      "actualSupply": null,
+      "targetService": 2308333.3333,
+      "actualService": null
+    },
+    {
+      "month": "Sep",
+      "targetSupply": 1733333.3333,
+      "actualSupply": null,
+      "targetService": 2308333.3333,
+      "actualService": null
+    },
+    {
+      "month": "Oct",
+      "targetSupply": 1733333.3333,
+      "actualSupply": null,
+      "targetService": 2308333.3333,
+      "actualService": null
+    },
+    {
+      "month": "Nov",
+      "targetSupply": 1733333.3333,
+      "actualSupply": null,
+      "targetService": 2308333.3333,
+      "actualService": null
+    },
+    {
+      "month": "Dec",
+      "targetSupply": 1733333.3333,
+      "actualSupply": null,
+      "targetService": 2308333.3333,
+      "actualService": null
+    }
+  ],
+  "customers": [
+    {
+      "id": 1,
+      "name": "DEWA",
+      "type": "EXISTING",
+      "targetSupply": 6000000.0,
+      "actualSupply": null,
+      "targetService": 7000000.0,
+      "actualService": null,
+      "products": "HP Valves\nDD spares NEM\nDD spares Bachmann\nNEM HRSG spares\nRadicon\nCoupling\nSchibel \nAudoli & Bettola\nCRI Pumps\nFranco Tosi",
+      "services": "DD Services\nHRSG Services\nValve Services\nActuator Services\nInsulation \nFabrication \nCondenser Cleaning \nDesal Retubing\nST Services",
+      "remarks": ""
+    },
+    {
+      "id": 2,
+      "name": "NOMAC / ACWA Dubai",
+      "type": "EXISTING",
+      "targetSupply": 0.0,
+      "actualSupply": null,
+      "targetService": 300000.0,
+      "actualService": null,
+      "products": "Flenco Spares\nHP Valves",
+      "services": "Valve Services\nFabrication",
+      "remarks": ""
+    },
+    {
+      "id": 3,
+      "name": "EGA",
+      "type": "EXISTING",
+      "targetSupply": 2500000.0,
+      "actualSupply": null,
+      "targetService": 2000000.0,
+      "actualService": null,
+      "products": "Cooling Tower- BD\nESP Spare parts- BD\nHP Valves",
+      "services": "HRSG Services\nDD Services\nValve Services\nAcutuator Services\nESP Services",
+      "remarks": ""
+    },
+    {
+      "id": 4,
+      "name": "GTTPC ( Taweallah A)",
+      "type": "EXISTING",
+      "targetSupply": 2500000.0,
+      "actualSupply": null,
+      "targetService": 500000.0,
+      "actualService": null,
+      "products": "ACC Bundles - BD\nHP Valves",
+      "services": "MGE Services Portfolio",
+      "remarks": ""
+    },
+    {
+      "id": 5,
+      "name": "TAPCO/TawellaB",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 3500000.0,
+      "actualService": null,
+      "products": "",
+      "services": "O&M Service",
+      "remarks": ""
+    },
+    {
+      "id": 6,
+      "name": "FAPCO F2",
+      "type": "EXISTING",
+      "targetSupply": 400000.0,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Valves",
+      "services": "MGE Services Portfolio",
+      "remarks": ""
+    },
+    {
+      "id": 7,
+      "name": "ADNOC",
+      "type": "EXISTING",
+      "targetSupply": 300000.0,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Valves\nDD spares Bachmann\nFlenco Spares",
+      "services": "DD Services\nHRSG services",
+      "remarks": ""
+    },
+    {
+      "id": 8,
+      "name": "SAPCO",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 200000.0,
+      "actualService": null,
+      "products": "DD spares Bachmann\nMGE Supply portfolio",
+      "services": "DD Services\nHRSG Services",
+      "remarks": ""
+    },
+    {
+      "id": 9,
+      "name": "S2 O&M",
+      "type": "EXISTING",
+      "targetSupply": 0.0,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "MGE Supply protfoilio",
+      "services": "MGE Services Portfolio",
+      "remarks": ""
+    },
+    {
+      "id": 10,
+      "name": "MIRFA",
+      "type": "EXISTING",
+      "targetSupply": 0.0,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "MGE Supply protfoilio",
+      "services": "MGE Services Portfolio",
+      "remarks": ""
+    },
+    {
+      "id": 11,
+      "name": "ITM O&M",
+      "type": "EXISTING",
+      "targetSupply": 0.0,
+      "actualSupply": null,
+      "targetService": 200000.0,
+      "actualService": null,
+      "products": "GT Spares\nMGE Supply protfoilio",
+      "services": "MGE Services Portfolio",
+      "remarks": ""
+    },
+    {
+      "id": 12,
+      "name": "SHOMCO",
+      "type": "EXISTING",
+      "targetSupply": 100000.0,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Valves\nDD spares Bachmann\nMGE Supply Portfolio",
+      "services": "MGE Services Portfolio",
+      "remarks": ""
+    },
+    {
+      "id": 13,
+      "name": "HP Valves",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Spares",
+      "services": "MGE Services",
+      "remarks": ""
+    },
+    {
+      "id": 14,
+      "name": "Cox",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "MGE Services",
+      "services": "MGE Services",
+      "remarks": ""
+    },
+    {
+      "id": 15,
+      "name": "Roots",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "MGE Services",
+      "services": "MGE Services",
+      "remarks": ""
+    },
+    {
+      "id": 16,
+      "name": "SEWA",
+      "type": "EXISTING",
+      "targetSupply": 350000.0,
+      "actualSupply": null,
+      "targetService": 200000.0,
+      "actualService": null,
+      "products": "GT Spares\nHP Valves",
+      "services": "MGE Services Portfolio",
+      "remarks": ""
+    },
+    {
+      "id": 17,
+      "name": "Dubai Muncipality",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 500000.0,
+      "actualService": null,
+      "products": "",
+      "services": "MGE Services",
+      "remarks": ""
+    },
+    {
+      "id": 18,
+      "name": "Vesta",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "MGE Services",
+      "remarks": ""
+    },
+    {
+      "id": 19,
+      "name": "GHTC",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "General Spares",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 20,
+      "name": "Hasyaan",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 21,
+      "name": "Samsung",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 22,
+      "name": "Local Trader Admoc",
+      "type": "EXISTING",
+      "targetSupply": 1000000.0,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Spares \nBachmen DD Spares",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 23,
+      "name": "F3 O&M",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 24,
+      "name": "MRC Global",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Valves",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 25,
+      "name": "WASTE TO ENERGY -VIOLIOA",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 100000.0,
+      "actualService": null,
+      "products": "",
+      "services": "MGE Services",
+      "remarks": ""
+    },
+    {
+      "id": 26,
+      "name": "Kanadevia Inova",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "MGE Services",
+      "remarks": ""
+    },
+    {
+      "id": 27,
+      "name": "Bachmenn",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "DD Inspection",
+      "remarks": ""
+    },
+    {
+      "id": 28,
+      "name": "Elsewedy",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "MGE Valves services",
+      "remarks": ""
+    },
+    {
+      "id": 29,
+      "name": "Alec-Butec",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "MGE Services",
+      "remarks": ""
+    },
+    {
+      "id": 30,
+      "name": "Oxy- Oman",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "NEM EDS\nNEM NL",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 31,
+      "name": "Samara - Jordan",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Valves",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 32,
+      "name": "Arab Potash- Jordon",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Valves",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 33,
+      "name": "Alba - Bharain",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Valves",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 34,
+      "name": "Nomac Aldur - Bharain",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Valves",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 35,
+      "name": "Thar Energy - Pakistan",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "Solar Injection",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 36,
+      "name": "Arc Energy- Oman",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Valves",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 37,
+      "name": "Thalnova- Pakistan",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "Solar Injection",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 38,
+      "name": "Orient Petroleum - Parkistan",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Valves\nSolar Injection",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 39,
+      "name": "QAPCO-Qatar",
+      "type": "EXISTING",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Valves",
+      "services": "",
+      "remarks": ""
+    },
+    {
+      "id": 40,
+      "name": "Other Region",
+      "type": "EXISTING",
+      "targetSupply": 3000000.0,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "HP Valves\nBD Spares\nSolar Injection\nMGE- Oman Services",
+      "services": "MGE Services",
+      "remarks": ""
+    },
+    {
+      "id": 41,
+      "name": "Emirates Steel",
+      "type": "NCA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 200000.0,
+      "actualService": null,
+      "products": "MGE Supply protfoilio",
+      "services": "MGE Services Portfolio",
+      "remarks": "Registreted No active RFQ"
+    },
+    {
+      "id": 42,
+      "name": "TBD",
+      "type": "NCA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "MGE Supply protfoilio",
+      "services": "MGE Services Portfolio",
+      "remarks": "Registreted No active RFQ"
+    },
+    {
+      "id": 43,
+      "name": "DUBAI MUNICIPALITY",
+      "type": "NCA",
+      "targetSupply": 200000.0,
+      "actualSupply": null,
+      "targetService": 0.0,
+      "actualService": null,
+      "products": "MGE Supply protfoilio",
+      "services": "N/A",
+      "remarks": "Supply we need to Target- Service PO in Hand"
+    },
+    {
+      "id": 44,
+      "name": "TRANSCO",
+      "type": "NCA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "MGE Supply protfoilio",
+      "services": "MGE Services Portfolio",
+      "remarks": "Registreted No active RFQ"
+    },
+    {
+      "id": 45,
+      "name": "Noor Energy ACWA",
+      "type": "NCA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 200000.0,
+      "actualService": null,
+      "products": "MGE Supply protfoilio",
+      "services": "MGE Services Portfolio",
+      "remarks": "Registreted No active RFQ"
+    },
+    {
+      "id": 46,
+      "name": "ACWA Power/NEM",
+      "type": "NCA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "N/A",
+      "services": "MGE Services Portfolio\nErection of HRSG + DD",
+      "remarks": "Need to registor with ACWA"
+    },
+    {
+      "id": 47,
+      "name": "ENOC",
+      "type": "NCA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "MGE Supply protfoilio",
+      "services": "N/A",
+      "remarks": "Need to registor"
+    },
+    {
+      "id": 48,
+      "name": "UTICO",
+      "type": "NCA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "",
+      "remarks": "Registreted"
+    },
+    {
+      "id": 49,
+      "name": "Dubai Ports",
+      "type": "NCA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "",
+      "remarks": "Need to Registor"
+    },
+    {
+      "id": 50,
+      "name": "Etihad",
+      "type": "NCA",
+      "targetSupply": 200000.0,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "BD \nMGE Supply portfoilio",
+      "services": "MGE Services Portfolio",
+      "remarks": "Registreted"
+    },
+    {
+      "id": 51,
+      "name": "DEWA",
+      "type": "UAE POTENTIALS DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 800000.0,
+      "actualService": null,
+      "products": "",
+      "services": "H Station Aweer",
+      "remarks": ""
+    },
+    {
+      "id": 52,
+      "name": "DEWA",
+      "type": "UAE POTENTIALS DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 300000.0,
+      "actualService": null,
+      "products": "",
+      "services": "Transmission & Distribution",
+      "remarks": ""
+    },
+    {
+      "id": 53,
+      "name": "DEWA",
+      "type": "UAE POTENTIALS DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 400000.0,
+      "actualService": null,
+      "products": "",
+      "services": "Dsal - JAPS",
+      "remarks": ""
+    },
+    {
+      "id": 54,
+      "name": "SAPCO",
+      "type": "UAE POTENTIALS NON- DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 2000000.0,
+      "actualService": null,
+      "products": "",
+      "services": "DD repair",
+      "remarks": "Repeat order 2027 /2028"
+    },
+    {
+      "id": 55,
+      "name": "AGPS",
+      "type": "UAE POTENTIALS NON- DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 4000000.0,
+      "actualService": null,
+      "products": "",
+      "services": "IBE Desal Stage 5 Retubing project + IB Vacuum System Scope +Bottom Plate Repair Demin Tank + Hypo Injection System Rehabilitation at Trash Rack GRP Pipeline + DD repair + Pipe Leakage rectification",
+      "remarks": "Quoted"
+    },
+    {
+      "id": 56,
+      "name": "EGA",
+      "type": "UAE POTENTIALS NON- DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 1000000.0,
+      "actualService": null,
+      "products": "",
+      "services": "Dense Phase System",
+      "remarks": "RFQ yet to be out - Vijay"
+    },
+    {
+      "id": 57,
+      "name": "NOMAC",
+      "type": "UAE POTENTIALS NON- DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "Valves Tender renewal",
+      "remarks": "Quoted"
+    },
+    {
+      "id": 58,
+      "name": "TTE O&M",
+      "type": "UAE POTENTIALS NON- DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 1000000.0,
+      "actualService": null,
+      "products": "",
+      "services": "Welding Contract + Fabrication Contract + DD repair",
+      "remarks": "Awaiting for offical RFQ"
+    },
+    {
+      "id": 59,
+      "name": "F1 Sembcorp",
+      "type": "UAE POTENTIALS NON- DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 300000.0,
+      "actualService": null,
+      "products": "",
+      "services": "HRSG Tube Replacement",
+      "remarks": "Quoted"
+    },
+    {
+      "id": 60,
+      "name": "Noor Energy",
+      "type": "UAE POTENTIALS NON- DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": 500000.0,
+      "actualService": null,
+      "products": "",
+      "services": "Electrical Services",
+      "remarks": "Team to Check"
+    },
+    {
+      "id": 61,
+      "name": "ENOC",
+      "type": "UAE POTENTIALS NON- DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "Damper + Valves OH",
+      "remarks": ""
+    },
+    {
+      "id": 62,
+      "name": "Sohar Plant II",
+      "type": "UAE POTENTIALS NON- DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "Damper Repair",
+      "remarks": ""
+    },
+    {
+      "id": 63,
+      "name": "ADNOC Gas",
+      "type": "UAE POTENTIALS NON- DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "HRSG and its efficiency improvement",
+      "remarks": ""
+    },
+    {
+      "id": 64,
+      "name": "Emirates Steel",
+      "type": "UAE POTENTIALS NON- DEWA",
+      "targetSupply": null,
+      "actualSupply": null,
+      "targetService": null,
+      "actualService": null,
+      "products": "",
+      "services": "HRSG, Valves, LTSA",
+      "remarks": ""
+    },
+    {
+      "id": 65,
+      "name": "GAP",
+      "type": "GAP",
+      "targetSupply": 4250000.0,
+      "actualSupply": null,
+      "targetService": 2500000.0,
+      "actualService": null,
+      "products": "",
+      "services": "",
+      "remarks": ""
+    }
+  ],
+  "sales": [
+    {
+      "month": "Jan",
+      "targetSupply": 1400000.0,
+      "oihSupply": 2872370.09,
+      "oitSupply": null,
+      "targetService": 2000000.0,
+      "oihService": 2038436.0,
+      "oitService": null
+    },
+    {
+      "month": "Feb",
+      "targetSupply": 1400000.0,
+      "oihSupply": 1572181.07,
+      "oitSupply": null,
+      "targetService": 2000000.0,
+      "oihService": 1417666.0,
+      "oitService": null
+    },
+    {
+      "month": "Mar",
+      "targetSupply": 1400000.0,
+      "oihSupply": 770982.8139,
+      "oitSupply": null,
+      "targetService": 2000000.0,
+      "oihService": 633300.0,
+      "oitService": null
+    },
+    {
+      "month": "Apr",
+      "targetSupply": 1400000.0,
+      "oihSupply": 162656.0,
+      "oitSupply": null,
+      "targetService": 2000000.0,
+      "oihService": 732527.0,
+      "oitService": null
+    },
+    {
+      "month": "May",
+      "targetSupply": 1400000.0,
+      "oihSupply": 637324.97,
+      "oitSupply": null,
+      "targetService": 2000000.0,
+      "oihService": 415500.0,
+      "oitService": null
+    },
+    {
+      "month": "Jun",
+      "targetSupply": 1400000.0,
+      "oihSupply": 2786684.068,
+      "oitSupply": null,
+      "targetService": 2000000.0,
+      "oihService": null,
+      "oitService": null
+    },
+    {
+      "month": "Jul",
+      "targetSupply": 1400000.0,
+      "oihSupply": 1588644.0,
+      "oitSupply": null,
+      "targetService": 2000000.0,
+      "oihService": null,
+      "oitService": null
+    },
+    {
+      "month": "Aug",
+      "targetSupply": 1400000.0,
+      "oihSupply": null,
+      "oitSupply": null,
+      "targetService": 2000000.0,
+      "oihService": null,
+      "oitService": null
+    },
+    {
+      "month": "Sep",
+      "targetSupply": 1400000.0,
+      "oihSupply": null,
+      "oitSupply": null,
+      "targetService": 2000000.0,
+      "oihService": null,
+      "oitService": null
+    },
+    {
+      "month": "Oct",
+      "targetSupply": 1400000.0,
+      "oihSupply": null,
+      "oitSupply": null,
+      "targetService": 2000000.0,
+      "oihService": null,
+      "oitService": null
+    },
+    {
+      "month": "Nov",
+      "targetSupply": 1400000.0,
+      "oihSupply": null,
+      "oitSupply": null,
+      "targetService": 2000000.0,
+      "oihService": null,
+      "oitService": null
+    },
+    {
+      "month": "Dec",
+      "targetSupply": 1400000.0,
+      "oihSupply": null,
+      "oitSupply": null,
+      "targetService": 2000000.0,
+      "oihService": null,
+      "oitService": null
+    }
+  ],
+  "billing": [
+    {
+      "month": "Jan",
+      "supplyCogs": 2019987.1498,
+      "serviceCogs": null
+    },
+    {
+      "month": "Feb",
+      "supplyCogs": 600821.8416,
+      "serviceCogs": null
+    },
+    {
+      "month": "Mar",
+      "supplyCogs": 416049.7392,
+      "serviceCogs": null
+    },
+    {
+      "month": "Apr",
+      "supplyCogs": 113702.4,
+      "serviceCogs": null
+    },
+    {
+      "month": "May",
+      "supplyCogs": 555678.3168,
+      "serviceCogs": null
+    },
+    {
+      "month": "Jun",
+      "supplyCogs": 1820230.4448,
+      "serviceCogs": null
+    },
+    {
+      "month": "Jul",
+      "supplyCogs": 1423224.0,
+      "serviceCogs": null
+    },
+    {
+      "month": "Aug",
+      "supplyCogs": null,
+      "serviceCogs": null
+    },
+    {
+      "month": "Sep",
+      "supplyCogs": null,
+      "serviceCogs": null
+    },
+    {
+      "month": "Oct",
+      "supplyCogs": null,
+      "serviceCogs": null
+    },
+    {
+      "month": "Nov",
+      "supplyCogs": null,
+      "serviceCogs": null
+    },
+    {
+      "month": "Dec",
+      "supplyCogs": null,
+      "serviceCogs": null
+    }
+  ]
+}
