@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
 """
-convert.py - turn the MGE business-plan workbook into data.json for the dashboard.
+convert.py - turn business-plan workbooks into data.json for the dashboard.
+
+One workbook per company. The company's short name is taken from the file name
+(MGE_Business_Plan2027.xlsx -> MGE, KSA.xlsx -> KSA) and becomes its button in the dashboard.
 
 Usage
-    python convert.py MGE_Business_Plan2027.xlsx                 # writes data.json
-    python convert.py plan.xlsx -o data.json --embed index.html  # also refresh the copy inside index.html
-    python convert.py --embed-only data.json index.html          # push an edited data.json into index.html
+    python convert.py MGE_Business_Plan2027.xlsx KSA.xlsx PVG.xlsx MTES.xlsx     # all companies -> data.json
+    python convert.py MGE.xlsx KSA.xlsx PVG.xlsx MTES.xlsx --embed index.html   # ... and into index.html
+    python convert.py --into data.json KSA.xlsx                                  # replace or add one company, keep the rest
+    python convert.py --embed-only data.json index.html                          # push an edited data.json into index.html
+
+Options
+    --name MGE="Meraki Global Energy"   full company name (repeatable)
+    --currency AED                      label for every company, or KSA=SAR for one (repeatable)
 
 Only the INPUT cells are read (targets, actuals, order in hand, COGS, opex, customer
-details). Everything the workbook calculates with formulas - totals, variances, gross
+details). Everything the workbooks calculate with formulas - totals, variances, gross
 profit, net profit, carry forward - is recalculated by the dashboard, so the two
-cannot drift apart.
+cannot drift apart. A workbook with no supply columns becomes a service-only company.
 
 Requires: Python 3.8+ and openpyxl  (pip install openpyxl)
 """
@@ -193,9 +201,10 @@ def read_sales(bk, warn):
         targetSupply=col(h, "target", "supply"), oihSupply=col(h, "oih", "supply"), oitSupply=col(h, "oit", "supply"),
         targetService=col(h, "target", "service"), oihService=col(h, "oih", "service"), oitService=col(h, "oit", "service"),
     )
-    for k, c in cs.items():
-        if c is None:
-            warn(f"SALES TARGET: column for '{k}' not found.")
+    for word in ("Supply", "Service"):           # a stream with no columns at all is simply absent
+        found = [c for k, c in cs.items() if k.endswith(word)]
+        if any(found) and not all(found):
+            warn(f"SALES TARGET: some {word.lower()} columns were not found.")
     out = []
     for i, m in enumerate(MONTHS):
         r = rows.get(i)
@@ -228,8 +237,10 @@ def read_billing(bk, warn):
         settings["opexAnnual"] = bk.n(ws, total_row, c_opex)
         monthly_service_gp = any(bk.n(ws, rows[i], c_vgp) for i in rows) if c_vgp else False
         est = bk.n(ws, total_row, c_vgp) if c_vgp else None
-        # the workbook types a lump-sum service GP on the Total row when no monthly service COGS exists
-        if est and not monthly_service_gp and not any(x["serviceCogs"] for x in rows_out):
+        raw = bk.raw[ws.title].cell(total_row, c_vgp).value if c_vgp else None
+        typed = isinstance(raw, (int, float)) or (isinstance(raw, str) and safe_formula(raw) is not None)
+        # a lump-sum service GP typed on the Total row (not a formula over cells) stands in for missing service COGS
+        if est and typed and not monthly_service_gp and not any(x["serviceCogs"] for x in rows_out):
             settings["serviceGpEstimate"] = est
     if settings["opexAnnual"] is None and c_opex:
         monthly = [bk.n(ws, rows[i], c_opex) or 0 for i in rows]
@@ -242,7 +253,22 @@ def s(rows, key):
     return sum((r.get(key) or 0) for r in rows)
 
 
-def build(path, company, currency, year):
+def short_name(path):
+    m = re.search(r"[A-Za-z]{2,}", Path(path).stem)
+    return (m.group(0) if m else Path(path).stem).upper()[:8]
+
+
+def streams_in(bk):
+    """Which of supply / service the workbook has columns for."""
+    heads = []
+    for ws in (find_sheet(bk.values, "oit", "month"), find_sheet(bk.values, "sales")):
+        if ws is not None:
+            heads += list(header_map(ws))
+    out = [k for k in ("supply", "service") if any(k in h for h in heads)]
+    return out or ["supply", "service"]
+
+
+def build(path, short, company, currency, year):
     msgs = []
     bk = Book(path)
     oit = read_oit_monthly(bk, msgs.append)
@@ -256,9 +282,10 @@ def build(path, company, currency, year):
 
     data = {
         "meta": {
-            "schema": 1,
+            "schema": 2,
             "company": company,
-            "short": "".join(w[0] for w in company.split()[:3]).upper(),
+            "short": short,
+            "streams": streams_in(bk),
             "title": f"Business Plan {year}",
             "planYear": year,
             "currency": currency,
@@ -307,40 +334,87 @@ def embed(data, html_path):
     p.write_text(EMBED_RE.sub(lambda m: m.group(1) + payload + m.group(3), html, count=1), encoding="utf-8")
 
 
+def valid_company(o):
+    return isinstance(o, dict) and "meta" in o and all(isinstance(o.get(k), list) for k in ("oitMonthly", "sales", "billing", "customers"))
+
+
+def to_book(o):
+    """Accept the current multi-company file or an older single-company data.json."""
+    if isinstance(o, dict) and isinstance(o.get("companies"), list):
+        return o
+    if valid_company(o):
+        o["meta"].setdefault("streams", ["supply", "service"])
+        return {"schema": 2, "convertedAt": o["meta"].get("convertedAt", ""), "companies": [o]}
+    raise SystemExit("That file is not a data.json for this dashboard.")
+
+
+def pairs(items, flag):
+    """['AED', 'KSA=SAR'] -> ('AED', {'KSA': 'SAR'})"""
+    default, by = None, {}
+    for it in items or []:
+        if "=" in it:
+            k, v = it.split("=", 1)
+            by[k.strip().upper()] = v.strip()
+        elif flag == "--name":
+            raise SystemExit("--name needs SHORT=Full name, for example --name MGE=\"Meraki Global Energy\"")
+        else:
+            default = it.strip()
+    return default, by
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Convert the business-plan workbook to data.json for the dashboard.")
-    ap.add_argument("workbook", nargs="?", help="path to the .xlsx workbook")
-    ap.add_argument("-o", "--out", default="data.json", help="output file (default: data.json)")
+    ap = argparse.ArgumentParser(description="Convert business-plan workbooks (one per company) to data.json for the dashboard.")
+    ap.add_argument("workbooks", nargs="*", help="one .xlsx per company")
+    ap.add_argument("-o", "--out", default=None, help="output file (default: data.json, or the --into file)")
+    ap.add_argument("--into", metavar="DATA_JSON", help="start from this data.json and replace or add the given companies")
     ap.add_argument("--embed", metavar="INDEX_HTML", help="also write the data into index.html so it opens by double-click")
     ap.add_argument("--embed-only", nargs=2, metavar=("DATA_JSON", "INDEX_HTML"),
                     help="skip Excel; copy an existing data.json into index.html")
-    ap.add_argument("--company", default="Meraki Global Energy")
-    ap.add_argument("--currency", default="AED", help="currency label (the workbook does not state one)")
+    ap.add_argument("--name", action="append", metavar="SHORT=NAME", help="full company name, e.g. MGE=\"Meraki Global Energy\"")
+    ap.add_argument("--currency", action="append", metavar="CUR", help="AED for all, or KSA=SAR for one company (the workbooks state none)")
     ap.add_argument("--year", type=int, help="plan year (default: detected from sheet names)")
     a = ap.parse_args(argv)
 
     if a.embed_only:
-        data = json.loads(Path(a.embed_only[0]).read_text(encoding="utf-8"))
+        data = to_book(json.loads(Path(a.embed_only[0]).read_text(encoding="utf-8")))
         embed(data, a.embed_only[1])
         print(f"Embedded {a.embed_only[0]} into {a.embed_only[1]}")
         return 0
-    if not a.workbook:
-        ap.error("give the workbook path, or use --embed-only DATA_JSON INDEX_HTML")
+    if not a.workbooks:
+        ap.error("give at least one workbook, or use --embed-only DATA_JSON INDEX_HTML")
 
     try:
         import openpyxl  # noqa: F401
     except ImportError:
         raise SystemExit("openpyxl is missing. Install it with:  pip install openpyxl")
 
-    data, report, msgs = build(a.workbook, a.company, a.currency, a.year)
-    Path(a.out).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Wrote {a.out}")
-    for label, v in report:
-        print(f"  {label:<34}{v:>18,.2f}" if isinstance(v, float) else f"  {label:<34}{v:>18,}")
-    for m in msgs:
-        print("  ! " + m)
+    _, names = pairs(a.name, "--name")
+    names.setdefault("MGE", "Meraki Global Energy")
+    cur_default, cur_by = pairs(a.currency, "--currency")
+    book = to_book(json.loads(Path(a.into).read_text(encoding="utf-8"))) if a.into else {"schema": 2, "companies": []}
+
+    for path in a.workbooks:
+        short = short_name(path)
+        data, report, msgs = build(path, short, names.get(short, short), cur_by.get(short, cur_default or "AED"), a.year)
+        at = [i for i, c in enumerate(book["companies"]) if c["meta"].get("short", "").upper() == short]
+        if at:
+            book["companies"][at[0]] = data
+        else:
+            book["companies"].append(data)
+        print(f"{short}  ({Path(path).name}, {' + '.join(data['meta']['streams'])})" + ("  replaced" if at else ""))
+        for label, v in report:
+            print(f"  {label:<34}{v:>18,.2f}" if isinstance(v, float) else f"  {label:<34}{v:>18,}")
+        for m in msgs:
+            print("  ! " + m)
+
+    book["convertedAt"] = dt.datetime.now().replace(microsecond=0).isoformat()
+    book.pop("editedAt", None)
+    out = a.out or a.into or "data.json"
+    Path(out).write_text(json.dumps(book, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Wrote {out} with {len(book['companies'])} compan{'y' if len(book['companies']) == 1 else 'ies'}: "
+          + ", ".join(c["meta"]["short"] for c in book["companies"]))
     if a.embed:
-        embed(data, a.embed)
+        embed(book, a.embed)
         print(f"Embedded the same data into {a.embed}")
     return 0
 
