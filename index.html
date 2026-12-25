@@ -47,8 +47,12 @@ h1,h2,h3,p{margin:0}
 .seg button{background:transparent;border:0;color:var(--band-dim);padding:7px 12px;font-size:13px;font-weight:550}
 .seg button+button{border-left:1px solid #3A3D43}
 .seg button[aria-pressed="true"]{background:#fff;color:#000}
-.seg.co button{font-weight:720;font-stretch:86%;letter-spacing:.015em;color:#fff;padding:7px 14px}
-.seg.co button[aria-pressed="true"]{background:var(--brand);color:#000}
+.band select#coSel{background-color:var(--brand);border-color:var(--brand);color:#000;font-weight:740;font-stretch:88%;font-size:14px;max-width:230px;text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E")}
+#coSel option{background:#fff;color:#000;font-weight:500}
+.cosel{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:550;color:var(--band-dim)}
+#tBill th,#tBill td{padding-left:7px;padding-right:7px}
+.form.names{grid-template-columns:minmax(96px,1fr) 3fr}
 .seg button[hidden]{display:none}
 .seg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
 .band select{background:#000;color:#fff;border:1px solid #3A3D43;border-radius:6px;padding:7px 28px 7px 10px;font-size:13px;font-weight:550;appearance:none;
@@ -101,7 +105,7 @@ main{max-width:1560px;margin:0 auto;padding:22px clamp(14px,3vw,36px) 40px}
 
 /* plan rail: the five linked stages on one busbar */
 .rail{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:0 6px 6px}
-.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
 .rail ol::before{content:"";position:absolute;left:22px;right:22px;top:38px;height:3px;background:var(--ink);transform-origin:left center}
 .st{position:relative;padding:0 6px}
 .st .via{height:38px;display:flex;align-items:flex-end;padding:0 0 6px 34px;font-size:12px;color:var(--ink-3);line-height:1.2}
@@ -110,10 +114,10 @@ main{max-width:1560px;margin:0 auto;padding:22px clamp(14px,3vw,36px) 40px}
 .st button{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:4px;padding:16px 10px 12px 10px;margin-top:3px}
 .st button:hover{background:var(--surface-2)}
 .st .nm{font-size:13px;font-weight:600;color:var(--ink-2)}
-.st .big{display:block;font-size:clamp(26px,2.7vw,38px);font-weight:760;font-stretch:68%;line-height:1.05;margin:3px 0 2px;white-space:nowrap}
+.st .big{display:block;font-size:clamp(24px,2.45vw,36px);font-weight:760;font-stretch:68%;line-height:1.05;margin:3px 0 2px;white-space:nowrap}
 .st .big small{font-size:.42em;font-weight:600;font-stretch:90%;color:var(--ink-3);margin-right:5px}
 .st.bad .big{color:var(--brand-ink)}
-.st .sub{font-size:12.5px;color:var(--ink-2);display:block;min-height:2.9em}
+.st .sub{font-size:12.5px;color:var(--ink-2);display:block;min-height:4.35em}
 .meter{display:block;height:6px;background:var(--line-2);border-radius:3px;margin-top:8px;overflow:hidden;position:relative}
 .meter i{display:block;height:100%;background:var(--ink);border-radius:3px;transform-origin:left}
 .meter i.sup{background:var(--supply)}.meter i.svc{background:var(--service)}.meter i.bad{background:var(--crit-fill)}
@@ -312,7 +316,8 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(520px,10
       <div><div class="co" id="bCo">Meraki Global Energy</div><h1 id="bTitle">Business Plan 2027</h1></div>
     </div>
     <div class="tools">
-      <div class="seg co" role="group" aria-label="Company" id="coSeg"></div>
+      <label class="cosel">Company<select id="coSel"></select></label>
+      <button class="tbtn sq" id="btnNames" aria-label="Edit company names" title="Edit company names" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
       <div class="seg" role="group" aria-label="Show supply, service or both" id="streamSeg">
         <button data-stream="all" aria-pressed="true">Supply + service</button>
         <button data-stream="supply" aria-pressed="false"><i style="background:var(--supply)"></i>Supply</button>
@@ -336,6 +341,7 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(520px,10
 <dialog id="dlgCust" class="drawer" aria-labelledby="dlgCustT"></dialog>
 <dialog id="dlgData" aria-labelledby="dlgDataT"></dialog>
 <dialog id="dlgSet" aria-labelledby="dlgSetT"></dialog>
+<dialog id="dlgNames" aria-labelledby="dlgNamesT"></dialog>
 <input type="file" id="filePick" accept=".json,application/json" hidden>
 <div id="toasts" role="status" aria-live="polite"></div>
 
@@ -409,11 +415,11 @@ function model(){
     r.cogsVIn=b.serviceCogs!=null;
     r.gpV=r.cogsVIn?r.saV-num(b.serviceCogs):(est>0&&svcAll>0?est*r.saV/svcAll:r.saV);
     r.cogsV=r.saV-r.gpV;r.gpVEst=!r.cogsVIn&&r.saV>0&&est>0;r.cogsVMissing=!r.cogsVIn&&r.saV>0&&!(est>0);r.cogsVE=r.cogsVIn?num(b.serviceCogs):0;
-    r.opex=num(set.opexAnnual)/12;r.bill=r.saS+r.saV;r.gp=r.gpS+r.gpV;r.np=r.gp-r.opex;
+    r.opexP=num(set.opexAnnual)/12;r.opexAIn=b.opexActual!=null;r.opexA=num(b.opexActual);r.opexPIn=r.opexAIn?r.opexP:0;r.opex=r.opexA;r.bill=r.saS+r.saV;r.gp=r.gpS+r.gpV;r.np=r.gp-r.opex;
     r.cfS=r.oitAS-r.cvS;r.cfV=r.oitAV-r.cvV;
     return r});
-  const keys=["oitTS","oitAS","oitTV","oitAV","stS","oihS","cvS","saS","stV","oihV","cvV","saV","cogsS","gpS","cogsV","cogsVE","gpV","opex","bill","gp","np","cfS","cfV"];
-  const sum=idx=>{const t={};keys.forEach(k=>t[k]=idx.reduce((a,i)=>a+M[i][k],0));t.estV=idx.some(i=>M[i].gpVEst);t.missS=idx.some(i=>M[i].cogsSMissing);t.missV=idx.some(i=>M[i].cogsVMissing);return t};
+  const keys=["oitTS","oitAS","oitTV","oitAV","stS","oihS","cvS","saS","stV","oihV","cvV","saV","cogsS","gpS","cogsV","cogsVE","gpV","opex","opexP","opexA","opexPIn","bill","gp","np","cfS","cfV"];
+  const sum=idx=>{const t={};keys.forEach(k=>t[k]=idx.reduce((a,i)=>a+M[i][k],0));t.estV=idx.some(i=>M[i].gpVEst);t.missS=idx.some(i=>M[i].cogsSMissing);t.missV=idx.some(i=>M[i].cogsVMissing);t.opexN=idx.filter(i=>M[i].opexAIn).length;return t};
   const idx=periodIdx();
   return {M,idx,T:sum(idx),Y:sum(M.map(r=>r.i)),inP:i=>idx.includes(i)};
 }
@@ -439,16 +445,17 @@ function span(list){ /* [0,1,2,5] -> "Jan–Mar, Jun" */
 /* ---------- alerts: rules run on the full year, whatever filter is on ---------- */
 function alerts(){
   const keepP=S.period,keepS=S.stream;S.period="fy";S.stream="all";const mo=model();S.period=keepP;S.stream=keepS;
-  const Y=mo.Y,M=mo.M,th=Object.assign({coverageWarnPct:60,minGpPct:20,concentrationPct:25,monthShortfallPct:50,conversionWarnPct:60},S.data.settings.alerts||{});
+  const Y=mo.Y,M=mo.M,th=Object.assign({coverageWarnPct:60,minGpPct:20,concentrationPct:25,monthShortfallPct:50,conversionWarnPct:60,opexOverPct:5},S.data.settings.alerts||{});
   const c=cur(),A=[],add=(sev,tab,title,text)=>A.push({sev,tab,title,text});
   const st=Y.stS+Y.stV,sa=Y.saS+Y.saV,cov=ratio(sa,st),gp=Y.gp,gpp=ratio(gp,Y.bill);
   const noCogs=Y.missS||Y.missV;
   if(st>0&&sa===0)add("critical","sales",`No sales are booked against the ${c} ${fmtM(st)} target`,
-    `No order in hand and no sales from order intake are entered for any month.`+(Y.opex>0?` Opex of ${fmtM(Y.opex)} is uncovered until billing starts.`:""));
+    `No order in hand and no sales from order intake are entered for any month.`+(Y.opexP>0?` Planned opex of ${fmtM(Y.opexP)} is uncovered until billing starts.`:""));
   else{
-  if(Y.np<0){const be=!noCogs&&gpp>0?Y.opex/gpp:null;
-    add("critical","billing",`Net loss of ${c} ${fmtM(Math.abs(Y.np))} on the sales booked so far`,
-      `Gross profit of ${fmtM(gp)} does not cover ${fmtM(Y.opex)} of opex.`+(noCogs?" Some billing has no COGS entered, so the real loss is larger and a break-even point cannot be worked out yet.":"")+(be?` At the current ${fmtP(gpp)} margin, billing has to reach ${c} ${fmtM(be)} (${fmtP(ratio(be,st),0)} of the sales target) to break even.`:""))}
+  if(Y.np<0)add("critical","billing",`Net loss of ${c} ${fmtM(Math.abs(Y.np))} after actual opex`,`Gross profit of ${fmtM(gp)} less actual opex of ${fmtM(Y.opexA)}.`);
+  if(Y.opexP>gp+0.5){const be=!noCogs&&gpp>0?Y.opexP/gpp:null;
+    add("critical","billing",`Booked gross profit is ${c} ${fmtM(Y.opexP-gp)} short of planned opex`,
+      `Gross profit of ${fmtM(gp)} against ${fmtM(Y.opexP)} of opex planned for the year.`+(noCogs?" Some billing has no COGS entered, so the real shortfall is larger and a break-even point cannot be worked out yet.":"")+(be?` At the current ${fmtP(gpp)} margin, billing has to reach ${c} ${fmtM(be)} (${fmtP(ratio(be,st),0)} of the sales target) to cover it.`:""))}
   if(st>0&&cov<th.coverageWarnPct/100)
     add(cov<.5?"critical":"warning","sales",`Only ${fmtP(cov,0)} of the sales target is covered by orders`,
       `${c} ${fmtM(sa)} booked against ${fmtM(st)}. Gap ${fmtM(st-sa)}`+(single()?".":`: supply ${fmtM(Y.stS-Y.saS)}, service ${fmtM(Y.stV-Y.saV)}.`));
@@ -487,6 +494,9 @@ function alerts(){
   else if(Math.abs(mT-ot)>1)add("warning","oit","OIT targets do not reconcile",`Month-wise target is ${c} ${fmtN(mT)}, customer-wise target is ${fmtN(ot)}. Difference ${fmtN(mT-ot)}.`);
   const mA=Y.oitAS+Y.oitAV,cA=ag.tot.aS+ag.tot.aV;
   if(Math.abs(mA-cA)>1)add("warning","oit","OIT actuals do not reconcile",`Month-wise actual is ${c} ${fmtN(mA)}, customer-wise actual is ${fmtN(cA)}. Each order should be entered in both tables.`);
+  if(Y.opexN){const dv=Y.opexA-Y.opexPIn,ms=span(M.filter(r=>r.opexAIn).map(r=>r.i)),txt=`${c} ${fmtM(Y.opexA)} spent against ${fmtM(Y.opexPIn)} planned for ${ms}.`;
+    if(Y.opexPIn>0&&dv/Y.opexPIn>num(th.opexOverPct)/100)add("warning","billing",`Actual opex is ${fmtP(dv/Y.opexPIn,0)} over plan`,txt+` That is ${fmtM(dv)} over, and it comes straight off net profit.`);
+    else add("info","billing",dv<-0.5?`Actual opex is ${fmtM(-dv)} under plan`:dv>0.5?`Actual opex is ${fmtM(dv)} over plan, inside the limit`:"Actual opex is on plan",txt)}
   const neg=M.filter(r=>r.cfS<-0.5||r.cfV<-0.5);
   if(neg.length)add("warning","carry",`More OIT billed than booked in ${span(neg.map(r=>r.i))}`,`Sales from OIT exceed the OIT actual for these months, which makes the carry-forward balance negative.`);
   const el=elapsedMonths();
@@ -574,12 +584,13 @@ function vOverview(mo){
   const stn=(k,tab,via,nm,big,sub,meter,bad)=>`<li class="st${bad?" bad":""}" style="--k:${k}"><div class="via">${via}</div><span class="node"></span>
     <button data-go="${tab}" aria-label="${esc(nm)}: open the ${esc(tabName(tab))} tab"><span class="nm">${nm}</span><span class="big">${big}</span><span class="sub">${sub}</span>${meter}</button></li>`;
   const meter=(r,cls)=>`<span class="meter"><i class="${cls||""}" style="width:${Math.max(0,Math.min(100,(r||0)*100)).toFixed(1)}%"></i></span>`;
-  const rail=`<section class="rail" aria-label="How the five parts of the plan link together"><ol>
+  const rail=`<section class="rail" aria-label="How the parts of the plan link together"><ol>
     ${stn(0,"oit","orders won feed sales","Order intake (OIT)",money(oitA),`booked, of a ${fmtM(oitT)} target${elapsedMonths()===0?`. Starts January ${yr}.`:` (${fmtP(ratio(oitA,oitT),0)})`}`,meter(ratio(oitA,oitT)))}
     ${stn(1,"sales","delivered work is invoiced","Sales against target",money(sa),`of ${fmtM(st)} target, ${fmtP(ratio(sa,st),0)} covered`,meter(ratio(sa,st),ratio(sa,st)<.5?"bad":""),st>0&&sa/st<.5)}
-    ${stn(2,"billing","less COGS and opex","Billing",money(bill),`gross profit ${fmtM(gp)}, margin ${fmtP(ratio(gp,bill))}${missCogs(T)?". COGS is missing, so this is overstated.":""}`,meter(ratio(gp,bill)))}
-    ${stn(3,"billing","orders not billed this year roll over","Net profit",np==null?"<small>after opex</small>n/a":money(np),np==null?"Opex is not split between supply and service. Switch to supply + service.":`after ${fmtM(T.opex)} opex${np<0?", a loss at current billing":""}`,meter(np==null?0:Math.max(0,ratio(gp,T.opex)),np<0?"bad":""),np!=null&&np<0)}
-    ${stn(4,"carry","","Carry forward to "+(yr+1),money(cf),`balance so far. ${fmtM(expV)} expected if the full-year plan is met.`,meter(ratio(cf,expV)))}
+    ${stn(2,"billing","then opex is paid","Billing",money(bill),`gross profit ${fmtM(gp)}, margin ${fmtP(ratio(gp,bill))}${missCogs(T)?". COGS is missing, so this is overstated.":""}`,meter(ratio(gp,bill)))}
+    ${stn(3,"billing","what is left","Opex",np==null?"<small>actual</small>n/a":money(T.opexA),np==null?"Opex is not split between supply and service. Switch to supply + service.":`actual, of ${fmtM(T.opexP)} planned. `+(T.opexN?`${T.opexN} of ${mo.idx.length} month${mo.idx.length>1?"s":""} entered${Math.abs(T.opexA-T.opexPIn)<0.5?", on plan":", "+fmtM(Math.abs(T.opexA-T.opexPIn))+(T.opexA>T.opexPIn?" over plan":" under plan")}.`:"No actual opex entered yet."),meter(np==null?0:ratio(T.opexA,T.opexP),np!=null&&T.opexA>T.opexPIn+0.5?"bad":""),np!=null&&T.opexN>0&&T.opexA>T.opexPIn+0.5)}
+    ${stn(4,"billing","orders not billed this year roll over","Net profit",np==null?"<small>after opex</small>n/a":money(np),np==null?"Needs both streams, because opex is shared.":`gross profit ${fmtM(gp)} less ${fmtM(T.opexA)} actual opex`+(T.opexN?"":". No actual opex is entered, so this equals gross profit."),meter(np==null?0:Math.max(0,ratio(np,gp)||0),np<0?"bad":""),np!=null&&np<0)}
+    ${stn(5,"carry","","Carry forward to "+(yr+1),money(cf),`balance so far. ${fmtM(expV)} expected if the full-year plan is met.`,meter(ratio(cf,expV)))}
   </ol></section>`;
   const att=top.length?`<ul class="att">`+top.map(a=>`<li>${ICON[a.sev]}<div><b>${esc(a.title)}</b><p>${esc(a.text)} <button class="linkbtn" data-go="${a.tab}">Open ${esc(tabName(a.tab))}</button></p></div></li>`).join("")+`</ul>`
     :`<p class="hint">Nothing needs attention on the current numbers.</p>`;
@@ -672,7 +683,7 @@ function bridge(id,T){
   if(S.stream!=="service")steps.push(["Supply COGS",T.cogsS,"minus"]);
   if(S.stream!=="supply")steps.push([T.estV?"Service cost (est.)":"Service COGS",T.cogsV,"minus"]);
   steps.push(["Gross profit",pk(T,"gp"),"total"]);
-  if(isAll()){steps.push(["Opex",T.opex,"minus"]);steps.push(["Net profit",T.np,"result"])}
+  if(isAll()){steps.push(["Opex actual",T.opexA,"minus"]);steps.push(["Net profit",T.np,"result"])}
   waterfall(id,steps)}
 
 /* ================= OIT ================= */
@@ -805,39 +816,47 @@ function dSales(mo){
 function filterOne(mo,base,k,label,v,alpha){const col=css(v);return [Object.assign({label,data:mo.M.map(r=>r[base+k]),backgroundColor:fadeBy(mo,alpha?rgba(col,alpha):col),borderColor:css("--surface"),borderWidth:{top:1},borderRadius:2,maxBarThickness:30},actualExtra)]}
 
 /* ================= BILLING ================= */
+const varCell=v=>v==null?'<td class="calc"><span class="nil">–</span></td>':`<td class="calc${v>0.5?" neg":""}">${v>0.5?"+":""}${fmtN(v)}</td>`;
 const NOCOGS='<span class="est" title="Billing exists but no COGS is entered for this month">no COGS</span>';
 function vBilling(mo){
   const T=mo.T,bill=pk(T,"sa"),gp=pk(T,"gp"),cogs=pk(T,"cogs"),all=isAll(),mc=missCogs(T);
   const rows=mo.M.map(r=>{const b=S.data.billing[r.i],i=r.i;return `<tr class="${mo.inP(i)?"":"out"}"><td class="l">${esc(r.name)}</td>
     ${numCell(r.saS,"linked")}${edCell(`billing.${i}.supplyCogs`,b.supplyCogs,r.name+" supply COGS")}<td class="calc${r.gpS<-0.5?" neg":""}">${fmtN(r.gpS)}${r.cogsSMissing?NOCOGS:""}</td>${pctCell(ratio(r.gpS,r.saS))}
     ${numCell(r.saV,"linked")}${edCell(`billing.${i}.serviceCogs`,b.serviceCogs,r.name+" service COGS")}<td class="calc${r.gpV<-0.5?" neg":""}">${fmtN(r.gpV)}${r.gpVEst?'<span class="est" title="Estimated from the lump-sum service gross profit">est.</span>':r.cogsVMissing?NOCOGS:""}</td>${pctCell(ratio(r.gpV,r.saV))}
-    ${numCell(r.bill,"calc")}${numCell(r.gp,"calc")}${pctCell(ratio(r.gp,r.bill))}${numCell(r.opex,"calc")}${numCell(r.np,"calc")}${pctCell(ratio(r.np,r.bill))}</tr>`}).join("");
+    ${numCell(r.bill,"calc")}${numCell(r.gp,"calc")}${pctCell(ratio(r.gp,r.bill))}${numCell(r.opexP,"calc")}${edCell(`billing.${i}.opexActual`,b.opexActual,r.name+" actual opex")}${varCell(r.opexAIn?r.opexA-r.opexP:null)}${numCell(r.np,"calc")}${pctCell(ratio(r.np,r.bill))}</tr>`}).join("");
   return `<div class="kpis">
     ${kpi("Billing",money(bill),`${esc(periodLabel())}, ${streamLabel()}`)}
     ${kpi("Cost of sales",money(cogs),mc?"COGS not entered for some billing":T.estV&&S.stream!=="supply"?"service part is estimated":"as entered")}
     ${kpi("Gross profit",money(gp),`margin ${fmtP(ratio(gp,bill))}${mc?", overstated":""}`,gp<0)}
-    ${kpi("Opex",all?money(T.opex):"n/a",all?`${fmtM(num(S.data.settings.opexAnnual))} a year, spread evenly`:"not split by stream")}
-    ${kpi("Net profit",all?money(T.np):"n/a",all?`${fmtP(ratio(T.np,bill))} of billing`:"switch to supply + service",all&&T.np<0)}
-    ${kpi("Billing needed to break even",all&&gp>0&&!mc?money(T.opex/(gp/bill)):"n/a",mc?"enter COGS first":all&&gp>0?`${fmtM(Math.max(0,T.opex/(gp/bill)-bill))} more than booked`:"")}
+    ${kpi("Opex plan",all?money(T.opexP):"n/a",all?`${fmtM(num(S.data.settings.opexAnnual))} a year, spread evenly`:"not split by stream")}
+    ${kpi("Opex actual",all&&T.opexN?money(T.opexA):"n/a",!all?"not split by stream":!T.opexN?"not entered yet":`${T.opexN} of ${mo.idx.length} month${mo.idx.length>1?"s":""} entered, ${Math.abs(T.opexA-T.opexPIn)<0.5?"on plan":fmtM(Math.abs(T.opexA-T.opexPIn))+(T.opexA>T.opexPIn?" over plan":" under plan")}`,all&&T.opexN>0&&T.opexA>T.opexPIn+0.5)}
+    ${kpi("Net profit",all?money(T.np):"n/a",!all?"switch to supply + service":T.opexN?`gross profit less actual opex, ${fmtP(ratio(T.np,bill))} of billing`:"equals gross profit until actual opex is entered",all&&T.np<0)}
+    ${kpi("Billing needed to cover planned opex",all&&gp>0&&!mc?money(T.opexP/(gp/bill)):"n/a",mc?"enter COGS first":all&&gp>0?(T.opexP/(gp/bill)>bill?`${fmtM(T.opexP/(gp/bill)-bill)} more than booked`:"already covered"):"")}
   </div>
   <div class="grid">
-    ${panel("c8","Billing, gross profit and opex by month","Bars are billing. The black line is gross profit and the dashed line is monthly opex: profit only appears where the black line is above the dashed one.",`<div class="chart fill"><canvas id="cBiM" role="img" aria-label="Monthly billing, gross profit and opex"></canvas></div>`,legend([...streamLegend(false).map(l=>[l[0]+" billing",l[1]]),["Gross profit",css("--ink"),"ln"],...(all?[["Opex",css("--plan"),"dash"]]:[])]))}
+    ${panel("c8","Billing, gross profit and opex by month","Bars are billing. The black line is gross profit, the dashed line is planned opex and the red line is actual opex where it is entered. Net profit is the gap between the black line and the red one.",`<div class="chart fill"><canvas id="cBiM" role="img" aria-label="Monthly billing, gross profit and opex"></canvas></div>`,legend([...streamLegend(false).map(l=>[l[0]+" billing",l[1]]),["Gross profit",css("--ink"),"ln"],...(all?[["Opex plan",css("--plan"),"dash"],["Opex actual",css("--brand"),"ln"]]:[])]))}
     ${panel("c4","Gross margin by month","Months with billing only. The dashed line is the minimum margin set in plan settings.",`<div class="chart"><canvas id="cBiPct" role="img" aria-label="Gross margin percent by month"></canvas></div>`,legend([...(S.stream!=="service"?[["Supply",css("--supply"),"ln"]]:[]),...(S.stream!=="supply"?[["Service"+(mo.Y.estV?" (est.)":""),css("--service"),"ln"]]:[]),["Minimum",css("--plan"),"dash"]]))}
-    ${panel("c7","From billing to net profit",esc(periodLabel())+(all?".":". Opex is not split by stream, so the bridge stops at gross profit."),`<div class="chart"><canvas id="cBiBridge" role="img" aria-label="Profit bridge"></canvas></div>`)}
-    ${panel("c5","Net profit by month",all?"Gross profit less one twelfth of annual opex.":"Shown for supply + service only.",`<div class="chart"><canvas id="cBiNp" role="img" aria-label="Net profit by month"></canvas>${emptyNote(all,"Net profit needs both streams because opex is shared. Switch the filter to Supply + service.")}</div>`,legend([["Profit",css("--good-fill")],["Loss",css("--crit-fill")]]))}
-    ${panel("c12","Billing by month","Billing is linked to Sales actual and cannot be typed here. Enter supply and service COGS. Opex and the service profit estimate are in plan settings.",
-      `<div class="scroll" id="scBill"><table class="t m" id="tBill" data-totdup="3"><thead><tr class="grp"><th></th><th colspan="4" class="g-sup">Supply</th><th colspan="4" class="g-svc">Service</th><th colspan="6" class="g-tot">Total</th></tr>
-      <tr><th class="l">Month</th><th>Billing</th><th>COGS</th><th>Gross profit</th><th>GP %</th><th>Billing</th><th>COGS</th><th>Gross profit</th><th>GP %</th><th>Billing</th><th>Gross profit</th><th>GP %</th><th>Opex</th><th>Net profit</th><th>NP %</th></tr></thead>
-      <tbody>${rows}</tbody><tfoot><tr><td class="l">${esc(periodLabel())}</td>${numCell(T.saS)}${numCell(T.cogsS)}${numCell(T.gpS)}${pctCell(ratio(T.gpS,T.saS))}${numCell(T.saV)}<td>${(T.estV||T.missV)&&!T.cogsVE?'<span class="nil">–</span>':fmtN(T.cogsVE)}</td><td class="${T.gpV<-0.5?"neg":""}">${fmtN(T.gpV)}${T.estV?'<span class="est">est.</span>':""}</td>${pctCell(ratio(T.gpV,T.saV))}${numCell(T.bill)}${numCell(T.gp)}${pctCell(ratio(T.gp,T.bill))}${numCell(T.opex)}${numCell(T.np)}${pctCell(ratio(T.np,T.bill))}</tr></tfoot></table></div>
-      <p class="note">Cells with a blue edge come from the Sales target tab. NP % is net profit as a share of billing. ${num(S.data.settings.serviceGpEstimate)>0?`"est." marks service gross profit taken from the lump-sum estimate (${esc(cur())} ${fmtN(num(S.data.settings.serviceGpEstimate))} a year, spread by service billing) because no service COGS is entered for that month.`:`"no COGS" marks a month with billing but no cost entered, where gross profit equals billing.`}</p>`,
-      `<div class="tools-row" style="margin:0"><button class="btn" data-open="settings">Opex and estimate</button>${csvBtn("tBill")}</div>`)}
+    ${panel("c6","From billing to net profit",esc(periodLabel())+(all?".":". Opex is not split by stream, so the bridge stops at gross profit."),`<div class="chart"><canvas id="cBiBridge" role="img" aria-label="Profit bridge"></canvas></div>`)}
+    ${panel("c6","Opex, plan against actual","Wide grey bars are planned opex, narrow bars are actual opex. A red bar is a month over plan. Type actual opex in the table below.",`<div class="chart"><canvas id="cBiOpex" role="img" aria-label="Opex plan against actual by month"></canvas>${emptyNote(all,"Opex is shared by supply and service. Switch the filter to Supply + service.")}</div>`,legend([["Plan",rgba(css("--plan"),.45)],["Actual, within plan",css("--bar-total")],["Actual, over plan",css("--crit-fill")]]))}
+    ${panel("c12","Net profit by month",all?"Gross profit less actual opex. A month with no actual opex entered shows its gross profit.":"Shown for supply + service only.",`<div class="chart short"><canvas id="cBiNp" role="img" aria-label="Net profit by month"></canvas>${emptyNote(all,"Net profit needs both streams because opex is shared. Switch the filter to Supply + service.")}</div>`,legend([["Profit",css("--good-fill")],["Loss",css("--crit-fill")]]))}
+    ${panel("c12","Billing by month","Billing is linked to Sales actual and cannot be typed here. Enter COGS and actual opex by month. Planned opex and the service profit estimate are in plan settings.",
+      `<div class="scroll" id="scBill"><table class="t m" id="tBill" data-totdup="3"><thead><tr class="grp"><th></th><th colspan="4" class="g-sup">Supply</th><th colspan="4" class="g-svc">Service</th><th colspan="8" class="g-tot">Total</th></tr>
+      <tr><th class="l">Month</th><th>Billing</th><th>COGS</th><th>Gross profit</th><th>GP %</th><th>Billing</th><th>COGS</th><th>Gross profit</th><th>GP %</th><th>Billing</th><th>Gross profit</th><th>GP %</th><th>Opex plan</th><th>Opex actual</th><th>Opex variance</th><th>Net profit</th><th>NP %</th></tr></thead>
+      <tbody>${rows}</tbody><tfoot><tr><td class="l">${esc(periodLabel())}</td>${numCell(T.saS)}${numCell(T.cogsS)}${numCell(T.gpS)}${pctCell(ratio(T.gpS,T.saS))}${numCell(T.saV)}<td>${(T.estV||T.missV)&&!T.cogsVE?'<span class="nil">–</span>':fmtN(T.cogsVE)}</td><td class="${T.gpV<-0.5?"neg":""}">${fmtN(T.gpV)}${T.estV?'<span class="est">est.</span>':""}</td>${pctCell(ratio(T.gpV,T.saV))}${numCell(T.bill)}${numCell(T.gp)}${pctCell(ratio(T.gp,T.bill))}${numCell(T.opexP)}<td>${T.opexN?fmtN(T.opexA):'<span class="nil">–</span>'}</td>${varCell(T.opexN?T.opexA-T.opexPIn:null)}${numCell(T.np)}${pctCell(ratio(T.np,T.bill))}</tr></tfoot></table></div>
+      <p class="note">Cells with a blue edge come from the Sales target tab. NP % is net profit as a share of billing. Net profit = gross profit less actual opex; planned opex is not deducted, so a month with no actual opex entered shows its gross profit. Opex variance is actual less plan, for the months entered. ${num(S.data.settings.serviceGpEstimate)>0?`"est." marks service gross profit taken from the lump-sum estimate (${esc(cur())} ${fmtN(num(S.data.settings.serviceGpEstimate))} a year, spread by service billing) because no service COGS is entered for that month.`:`"no COGS" marks a month with billing but no cost entered, where gross profit equals billing.`}</p>`,
+      `<div class="tools-row" style="margin:0"><button class="btn" data-open="settings">Planned opex and estimate</button>${csvBtn("tBill")}</div>`)}
   </div>`;
 }
 function dBilling(mo){
   const all=isAll(),o=opts({stacked:true,month:true});
   const ds=streamSets(mo,"sa",n=>n+" billing");ds.forEach(d=>{d.order=3;d.stack="b"});
   ds.unshift({type:"line",label:"Gross profit",data:mo.M.map(r=>pk(r,"gp")),borderColor:css("--ink"),backgroundColor:css("--ink"),borderWidth:2,pointRadius:3,pointBorderColor:css("--surface"),pointBorderWidth:1.5,tension:0,order:1,stack:"gp"});
-  if(all)ds.unshift({type:"line",label:"Opex",data:mo.M.map(r=>r.opex),borderColor:css("--plan"),backgroundColor:css("--plan"),borderWidth:2,borderDash:[5,4],pointRadius:0,order:2,stack:"ox"});
+  if(all){ds.unshift({type:"line",label:"Opex plan",data:mo.M.map(r=>r.opexP),borderColor:css("--plan"),backgroundColor:css("--plan"),borderWidth:2,borderDash:[5,4],pointRadius:0,order:2,stack:"ox"});
+    if(mo.Y.opexN)ds.unshift({type:"line",label:"Opex actual",data:mo.M.map(r=>r.opexAIn?r.opexA:null),borderColor:css("--brand"),backgroundColor:css("--brand"),borderWidth:2,pointRadius:3,pointBorderColor:css("--surface"),pointBorderWidth:1.5,tension:0,spanGaps:false,order:1,stack:"oa"})}
+  if(all){const o3=opts({month:true,max:Math.max(...mo.M.map(r=>r.opexP))*1.15,footer:it=>{const r=mo.M[it[0].dataIndex],dv=r.opexA-r.opexP;return r.opexAIn?(Math.abs(dv)<0.5?"On plan":`${cur()} ${fmtN(Math.abs(dv))} ${dv>0?"over":"under"} plan`):"Actual not entered yet"}});
+    mk("cBiOpex",{type:"bar",data:{labels:S.data.months,datasets:[
+      {label:"Opex actual",data:mo.M.map(r=>r.opexAIn?r.opexA:null),backgroundColor:mo.M.map(r=>{const k=css(r.opexA>r.opexP+0.5?"--crit-fill":"--bar-total");return mo.inP(r.i)?k:rgba(k,.28)}),borderRadius:2,grouped:false,barPercentage:.5,categoryPercentage:.86,order:1,maxBarThickness:30},
+      {label:"Opex plan",data:mo.M.map(r=>r.opexP),backgroundColor:fadeBy(mo,rgba(css("--plan"),.3)),borderRadius:2,grouped:false,barPercentage:.92,categoryPercentage:.86,order:5,maxBarThickness:52}]},options:o3})}
   mk("cBiM",{type:"bar",data:{labels:S.data.months,datasets:ds},options:o});
   const th=num((S.data.settings.alerts||{}).minGpPct)/100,sets=[];
   if(S.stream!=="service")sets.push({label:"Supply",data:mo.M.map(r=>r.saS>0?r.gpS/r.saS:null),color:css("--supply")});
@@ -890,7 +909,7 @@ function render(keep){
   S.charts.forEach(c=>c.destroy());S.charts=[];
   const m=S.data.meta,mo=model();
   $("#bShort").textContent=m.short||"";$("#bCo").textContent=m.company&&m.company!==m.short?m.company:"";
-  $("#coSeg").innerHTML=S.book.companies.map((c,i)=>`<button data-co="${i}" aria-pressed="${i===S.co}" title="${esc(c.meta.company||c.meta.short)}">${esc(c.meta.short||"Co "+(i+1))}</button>`).join("");$("#coSeg").hidden=S.book.companies.length<2;$("#bTitle").textContent=m.title||("Business Plan "+m.planYear);document.title=(m.short||m.company||"")+" "+(m.title||"");
+  const cs=$("#coSel");cs.innerHTML=S.book.companies.map((c,i)=>`<option value="${i}">${esc(c.meta.short||"Company "+(i+1))}</option>`).join("");cs.value=String(S.co);cs.title=m.company||m.short||"";
   $("#tabs").innerHTML=TABS.map(([id,l])=>`<button role="tab" id="tab-${id}" data-tab="${id}" aria-selected="${S.tab===id}" aria-controls="view" tabindex="${S.tab===id?0:-1}">${esc(id==="carry"?"Carry forward "+(+m.planYear+1):l)}</button>`).join("");
   $("#period").innerHTML=PERIODS.map(p=>`<option value="${p[0]}">${p[0]==="fy"?"Full year "+esc(m.planYear):p[1]}</option>`).join("")+`<optgroup label="Single month">`+S.data.months.map((x,i)=>`<option value="m${i}">${esc(x)} ${esc(m.planYear)}</option>`).join("")+`</optgroup>`;
   $("#period").value=S.period;
@@ -939,9 +958,7 @@ function undo(){if(!S.undo.length)return;S.book=JSON.parse(S.undo.pop());bind();
 
 /* ---------- clicks ---------- */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-co],[data-bereset],[data-tab],[data-go],[data-open],[data-stream],[data-ctype],[data-cscope],[data-sort],[data-addcust],[data-csv],[data-cust],[data-close]");if(!t)return;
-  if(t.dataset.co!=null){if(+t.dataset.co===S.co)return;S.co=+t.dataset.co;bind();S.cust={type:"all",q:"",scope:"all",sort:null};S.animate=true;S.intro=!matchMedia("(prefers-reduced-motion: reduce)").matches;
-    store.set(KEY+"-co",S.data.meta.short||"");render();window.scrollTo(0,0);const n=alerts().filter(a=>a.sev!=="info").length;toast(`Showing ${S.data.meta.short} only`+(n?`, ${n} alert${n>1?"s":""} to review.`:"."));return}
+  const t=e.target.closest("[data-bereset],[data-tab],[data-go],[data-open],[data-stream],[data-ctype],[data-cscope],[data-sort],[data-addcust],[data-csv],[data-cust],[data-close]");if(!t)return;
   if(t.dataset.bereset!=null){Object.assign(scn(),{gp:null,opex:null,pct:null});render(true);toast("Break-even is back on the plan's margin and opex.");return}
   if(t.dataset.close!=null){const d=t.closest("dialog");if(d)d.close();return}
   if(t.dataset.tab){go(t.dataset.tab);return}
@@ -958,6 +975,21 @@ document.addEventListener("click",e=>{
 document.addEventListener("input",e=>{
   if(e.target.id==="custQ"){S.cust.q=e.target.value;setCust()}
   if(e.target.id==="beRange")beUpdate("slider");if(e.target.id==="beGp")beUpdate("gp");if(e.target.id==="beOpex")beUpdate("opex")});
+function switchCo(i){if(i===S.co||!S.book.companies[i])return;S.co=i;bind();S.cust={type:"all",q:"",scope:"all",sort:null};S.animate=true;S.intro=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  store.set(KEY+"-co",S.data.meta.short||"");render();window.scrollTo(0,0);const n=alerts().filter(a=>a.sev!=="info").length;toast(`Showing ${S.data.meta.short} only`+(n?`, ${n} alert${n>1?"s":""} to review.`:"."))}
+$("#coSel").addEventListener("change",e=>switchCo(+e.target.value));
+$("#btnNames").addEventListener("click",()=>openNames());
+function openNames(){
+  const d=$("#dlgNames");
+  d.innerHTML=`<form class="dlg" id="namesForm"><header><div><h2 id="dlgNamesT">Company names</h2><p>The short name appears in the company list and as the red initials. The full name appears beside it.</p></div><button type="button" class="x" data-close aria-label="Close">${ICON.x}</button></header>
+    <div class="body"><div class="form names">${S.book.companies.map((c,i)=>`<label>Short name<input name="s${i}" maxlength="8" required value="${esc(c.meta.short)}"></label><label>Full name<input name="n${i}" value="${esc(c.meta.company&&c.meta.company!==c.meta.short?c.meta.company:"")}" placeholder="Full company name"></label>`).join("")}</div></div>
+    <footer><span class="sp"></span><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" type="submit">Save names</button></footer></form>`;
+  $("#namesForm",d).addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target),sh=S.book.companies.map((c,i)=>String(f.get("s"+i)).trim());
+    if(sh.some(x=>!x)){toast("Every company needs a short name.");return}
+    if(new Set(sh.map(x=>x.toUpperCase())).size<sh.length){toast("Two companies have the same short name. Make each one different.");return}
+    snapshot();S.book.companies.forEach((c,i)=>{c.meta.short=sh[i];c.meta.company=String(f.get("n"+i)).trim()||sh[i]});
+    store.set(KEY+"-co",S.data.meta.short);save();d.close();render(true);toast("Company names saved.")});
+  show(d)}
 $("#period").addEventListener("change",e=>{S.period=e.target.value;S.animate=true;render(true)});
 $("#btnEdit").addEventListener("click",()=>{S.edit=!S.edit;render(true);if(S.edit)toast("Editing is on. Outlined cells can be typed in on every tab.")});
 $("#btnDone").addEventListener("click",()=>{S.edit=false;render(true)});
@@ -1004,27 +1036,28 @@ function openCust(i){
 
 /* ---------- settings ---------- */
 function openSettings(){
-  const d=$("#dlgSet"),m=S.data.meta,s=S.data.settings,a=Object.assign({coverageWarnPct:60,minGpPct:20,concentrationPct:25,monthShortfallPct:50,conversionWarnPct:60},s.alerts||{});
+  const d=$("#dlgSet"),m=S.data.meta,s=S.data.settings,a=Object.assign({coverageWarnPct:60,minGpPct:20,concentrationPct:25,monthShortfallPct:50,conversionWarnPct:60,opexOverPct:5},s.alerts||{});
   $$("dialog[open]").forEach(x=>x.close());
   d.innerHTML=`<form class="dlg" id="setForm"><header><div><h2 id="dlgSetT">Plan settings for ${esc(S.data.meta.short)}</h2><p>Names, the two plan-wide amounts, and the limits that trigger alerts. Each company has its own.</p></div><button type="button" class="x" data-close aria-label="Close">${ICON.x}</button></header>
     <div class="body"><div class="form">
       <label>Company<input name="company" value="${esc(m.company)}"></label><label>Short name<input name="short" value="${esc(m.short)}" maxlength="6"></label>
       <label>Plan year<input name="planYear" inputmode="numeric" value="${esc(m.planYear)}"></label><label>Currency label<input name="currency" value="${esc(m.currency)}" maxlength="5"></label>
       <h4>Plan-wide amounts</h4>
-      <label>Opex for the year<input name="opexAnnual" inputmode="decimal" value="${num(s.opexAnnual)}"><span class="help">Spread evenly, one twelfth a month.</span></label>
+      <label>Planned opex for the year<input name="opexAnnual" inputmode="decimal" value="${num(s.opexAnnual)}"><span class="help">Spread evenly, one twelfth a month. Actual opex is typed by month in the Billing tab.</span></label>
       <label>Service gross profit estimate<input name="serviceGpEstimate" inputmode="decimal" value="${num(s.serviceGpEstimate)}"><span class="help">Used only for months with no service COGS. Set to 0 once COGS is entered.</span></label>
       <h4>Alert limits</h4>
       <label>Sales covered by orders, below (%)<input name="coverageWarnPct" inputmode="decimal" value="${a.coverageWarnPct}"></label>
       <label>A month's sales, below (% of target)<input name="monthShortfallPct" inputmode="decimal" value="${a.monthShortfallPct}"></label>
       <label>Supply gross margin, below (%)<input name="minGpPct" inputmode="decimal" value="${a.minGpPct}"></label>
       <label>One customer's share of OIT, above (%)<input name="concentrationPct" inputmode="decimal" value="${a.concentrationPct}"></label>
-      <label class="full">OIT target that must be billed in-year, above (%)<input name="conversionWarnPct" inputmode="decimal" value="${a.conversionWarnPct}"></label>
+      <label>OIT target that must be billed in-year, above (%)<input name="conversionWarnPct" inputmode="decimal" value="${a.conversionWarnPct}"></label>
+      <label>Actual opex over plan, above (%)<input name="opexOverPct" inputmode="decimal" value="${a.opexOverPct}"></label>
     </div></div><footer><span class="sp"></span><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" type="submit">Save settings</button></footer></form>`;
   $("#setForm",d).addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target),nums={};
-    for(const k of ["opexAnnual","serviceGpEstimate","coverageWarnPct","monthShortfallPct","minGpPct","concentrationPct","conversionWarnPct","planYear"]){const v=parseNum(f.get(k));if(v==null||Number.isNaN(v)||v<0){toast("Check the numbers: every field needs a value of zero or more.");return}nums[k]=v}
+    for(const k of ["opexAnnual","serviceGpEstimate","coverageWarnPct","monthShortfallPct","minGpPct","concentrationPct","conversionWarnPct","opexOverPct","planYear"]){const v=parseNum(f.get(k));if(v==null||Number.isNaN(v)||v<0){toast("Check the numbers: every field needs a value of zero or more.");return}nums[k]=v}
     snapshot();Object.assign(m,{company:String(f.get("company")).trim(),short:String(f.get("short")).trim()||m.short,planYear:Math.round(nums.planYear),currency:String(f.get("currency")).trim()});
     m.title="Business Plan "+m.planYear;s.opexAnnual=nums.opexAnnual;s.serviceGpEstimate=nums.serviceGpEstimate;
-    s.alerts={coverageWarnPct:nums.coverageWarnPct,monthShortfallPct:nums.monthShortfallPct,minGpPct:nums.minGpPct,concentrationPct:nums.concentrationPct,conversionWarnPct:nums.conversionWarnPct};
+    s.alerts={coverageWarnPct:nums.coverageWarnPct,monthShortfallPct:nums.monthShortfallPct,minGpPct:nums.minGpPct,concentrationPct:nums.concentrationPct,conversionWarnPct:nums.conversionWarnPct,opexOverPct:nums.opexOverPct};
     save();d.close();render(true);toast("Settings saved.")});
   show(d)}
 
@@ -1038,7 +1071,6 @@ function openData(){
       <div class="datarow"><div><b>Download data.json</b><p>Only the numbers. Use it with convert.py, or put it next to index.html on a web server.</p></div><button class="btn" id="dDown">Download</button></div>
       <div class="datarow"><div><b>Load a data.json</b><p>Replace what is on screen with a file made by this dashboard or by convert.py.</p></div><button class="btn" id="dLoad">Choose file</button></div>
       <div class="datarow"><div><b>Copy the data as text</b><p>Use this if your browser blocks downloads. Paste it into a file named data.json.</p></div><button class="btn" id="dCopy">Copy</button></div>
-      <div class="datarow"><div><b>Go back to the original numbers</b><p>Drops the edits made in this browser and returns to the plan as converted from the workbooks, for ${esc(S.data.meta.short)} only or for all ${S.book.companies.length} companies.</p></div><div style="display:grid;gap:6px"><button class="btn danger" id="dReset">Reset ${esc(S.data.meta.short)}</button><button class="btn danger" id="dResetAll">Reset all</button></div></div>
       <div class="datarow"><div><b>Print or save as PDF</b><p>Prints the tab that is open, with the current filters.</p></div><button class="btn" id="dPrint">Print</button></div>
     </div></div>`;
   $("#dDown",d).onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([exportData()],{type:"application/json"}));a.download="data.json";document.body.appendChild(a);a.click();a.remove();toast("data.json downloaded.")}catch(e){toast("The download was blocked. Use Copy instead.")}};
@@ -1047,11 +1079,6 @@ function openData(){
       const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="index.html";document.body.appendChild(a);a.click();a.remove();toast("index.html downloaded with the current numbers inside.")}catch(e){toast("The download was blocked by the browser.")}};
   $("#dLoad",d).onclick=()=>$("#filePick").click();
   $("#dCopy",d).onclick=()=>{const txt=exportData();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Copied. Paste it into a file named data.json.")).catch(()=>{const ta=document.createElement("textarea");ta.value=txt;d.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Copied. Paste it into a file named data.json.")}catch(e){toast("Copy was blocked by the browser.")}ta.remove()})};
-  const arm=b=>{if(b.dataset.arm)return true;b.dataset.arm="1";b.textContent="Click again to reset";return false};
-  $("#dReset",d).onclick=e=>{if(!arm(e.currentTarget))return;const sh=S.data.meta.short,o=S.origBook.companies.find(c=>c.meta.short===sh);
-    if(!o){toast(sh+" has no original to go back to. It was added in this browser.");return}
-    snapshot();S.book.companies[S.co]=clone(o);bind();if(JSON.stringify(S.book)===JSON.stringify(S.origBook)){store.del(KEY);S.savedAt=null}else save();d.close();render();toast(sh+" is back to its original numbers.")};
-  $("#dResetAll",d).onclick=e=>{if(!arm(e.currentTarget))return;snapshot();S.book=clone(S.origBook);bind();store.del(KEY);S.savedAt=null;d.close();render();toast("All companies are back to their original numbers.")};
   $("#dPrint",d).onclick=()=>{d.close();setTimeout(()=>window.print(),50)};
   show(d)}
 function validCo(o){return o&&o.meta&&o.settings&&Array.isArray(o.months)&&o.months.length===12&&["oitMonthly","sales","billing"].every(k=>Array.isArray(o[k])&&o[k].length===12)&&Array.isArray(o.customers)}
