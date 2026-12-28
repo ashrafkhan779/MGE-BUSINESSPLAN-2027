@@ -1418,109 +1418,109 @@
       "sales": [
         {
           "month": "Jan",
-          "targetSupply": 805000,
+          "targetSupply": 666667,
           "oihSupply": null,
           "oitSupply": null,
-          "targetService": 1111666.6667,
+          "targetService": 1250000,
           "oihService": null,
           "oitService": null
         },
         {
           "month": "Feb",
-          "targetSupply": 805000,
+          "targetSupply": 666667,
           "oihSupply": null,
           "oitSupply": null,
-          "targetService": 1111666.6667,
+          "targetService": 1250000,
           "oihService": null,
           "oitService": null
         },
         {
           "month": "Mar",
-          "targetSupply": 805000,
+          "targetSupply": 666667,
           "oihSupply": null,
           "oitSupply": null,
-          "targetService": 1111666.6667,
+          "targetService": 1250000,
           "oihService": null,
           "oitService": null
         },
         {
           "month": "Apr",
-          "targetSupply": 805000,
+          "targetSupply": 666667,
           "oihSupply": null,
           "oitSupply": null,
-          "targetService": 1111666.6667,
+          "targetService": 1250000,
           "oihService": null,
           "oitService": null
         },
         {
           "month": "May",
-          "targetSupply": 805000,
+          "targetSupply": 666667,
           "oihSupply": null,
           "oitSupply": null,
-          "targetService": 1111666.6667,
+          "targetService": 1250000,
           "oihService": null,
           "oitService": null
         },
         {
           "month": "Jun",
-          "targetSupply": 805000,
+          "targetSupply": 666667,
           "oihSupply": null,
           "oitSupply": null,
-          "targetService": 1111666.6667,
+          "targetService": 1250000,
           "oihService": null,
           "oitService": null
         },
         {
           "month": "Jul",
-          "targetSupply": 805000,
+          "targetSupply": 666667,
           "oihSupply": null,
           "oitSupply": null,
-          "targetService": 1111666.6667,
+          "targetService": 1250000,
           "oihService": null,
           "oitService": null
         },
         {
           "month": "Aug",
-          "targetSupply": 805000,
+          "targetSupply": 666667,
           "oihSupply": null,
           "oitSupply": null,
-          "targetService": 1111666.6667,
+          "targetService": 1250000,
           "oihService": null,
           "oitService": null
         },
         {
           "month": "Sep",
-          "targetSupply": 805000,
+          "targetSupply": 666667,
           "oihSupply": null,
           "oitSupply": null,
-          "targetService": 1111666.6667,
+          "targetService": 1250000,
           "oihService": null,
           "oitService": null
         },
         {
           "month": "Oct",
-          "targetSupply": 805000,
+          "targetSupply": 666667,
           "oihSupply": null,
           "oitSupply": null,
-          "targetService": 1111666.6667,
+          "targetService": 1250000,
           "oihService": null,
           "oitService": null
         },
         {
           "month": "Nov",
-          "targetSupply": 805000,
+          "targetSupply": 666667,
           "oihSupply": null,
           "oitSupply": null,
-          "targetService": 1111666.6667,
+          "targetService": 1250000,
           "oihService": null,
           "oitService": null
         },
         {
           "month": "Dec",
-          "targetSupply": 805000,
+          "targetSupply": 666667,
           "oihSupply": null,
           "oitSupply": null,
-          "targetService": 1111666.6667,
+          "targetService": 1250000,
           "oihService": null,
           "oitService": null
         }
@@ -2646,5 +2646,5 @@
       ]
     }
   ],
-  "editedAt": "2026-12-28T10:13:18"
+  "editedAt": "2026-12-28T10:22:39"
 }
